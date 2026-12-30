@@ -49,18 +49,28 @@ final class Cli
             };
             $check = new ScraperCheck($settings);
 
-            return match ($words[0] ?? '') {
-                'update-lists' => self::updateLists($check, $say),
-                'explain' => self::explain($check, $words[1] ?? '', $words[2] ?? '', $say),
-                'report' => self::report($check, max(1, (int) ($words[1] ?? 7)), $say),
-                'kept-about' => self::keptAbout($check, $words[1] ?? '', $delete, $say),
-                default => self::help($say),
-            };
+            return self::run($check, $words[0] ?? '', $words[1] ?? '', $words[2] ?? '', $delete, $say);
         } catch (SettingsError $e) {
             fwrite(STDERR, $e->getMessage() . PHP_EOL);
 
             return 2;
         }
+    }
+
+    /**
+     * The same for a framework's own commands.
+     *
+     * @param \Closure(string): void $say
+     */
+    public static function run(ScraperCheck $check, string $what, string $about, string $agent, bool $delete, \Closure $say): int
+    {
+        return match ($what) {
+            'update-lists' => self::updateLists($check, $say),
+            'explain' => self::explain($check, $about, $agent, $say),
+            'report' => self::report($check, max(1, (int) ($about ?: 7)), $say),
+            'kept-about' => self::keptAbout($check, $about, $delete, $say),
+            default => self::help($say),
+        };
     }
 
     private static function help(\Closure $say): int

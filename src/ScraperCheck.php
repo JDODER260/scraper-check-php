@@ -397,7 +397,10 @@ final class ScraperCheck
 
     // ------------------------------------------------------------------ the check's own page
 
-    private function isOwnPage(Request $request): bool
+    /**
+     * Whether this is the check's own address. Frameworks that look for a page first must ask this before.
+     */
+    public function isOwnPage(Request $request): bool
     {
         $own = rtrim($request->prefix . $this->settings['human_path'], '/');
 
