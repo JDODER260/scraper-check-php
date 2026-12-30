@@ -1,0 +1,9 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+$autoload = array_filter([$GLOBALS['_composer_autoload_path'] ?? '', __DIR__ . '/../vendor/autoload.php', __DIR__ . '/../../../autoload.php'], is_file(...));
+require $autoload ? reset($autoload) : __DIR__ . '/../autoload.php';
+
+exit(ScraperCheck\Cli::main(array_slice($argv, 1)));

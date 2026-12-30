@@ -1,0 +1,16 @@
+{
+    "name": "jdoder260/scraper-check",
+    "description": "An \"Are you human?\" page for the visitors of your PHP site who look like scrapers and AI crawlers, and only for them.",
+    "keywords": ["scraper", "bot", "bot-detection", "ai-crawler", "gptbot", "turnstile", "hcaptcha", "recaptcha", "captcha", "middleware", "psr-15", "rate-limit"],
+    "homepage": "https://github.com/JDODER260/scraper-check-php",
+    "license": "MIT",
+    "type": "library",
+    "require": {"php": "^8.1", "ext-json": "*"},
+    "require-dev": {"phpunit/phpunit": "^10.5 || ^11.5 || ^12.0 || ^13.0", "nyholm/psr7": "^1.8", "psr/http-server-middleware": "^1.0"},
+    "suggest": {"ext-curl": "Quicker downloads", "ext-redis": "To count together on several servers", "predis/predis": "The same, without an extension"},
+    "autoload": {"psr-4": {"ScraperCheck\\": "src/"}},
+    "autoload-dev": {"psr-4": {"ScraperCheck\\Tests\\": "tests/"}},
+    "bin": ["bin/scraper-check"],
+    "scripts": {"test": "phpunit"},
+    "config": {"sort-packages": true}
+}
