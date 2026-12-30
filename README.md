@@ -7,7 +7,7 @@ everybody gets the check instead, so a real person behind a VPN can go on.
 
 **Take the one for your framework**, if there is one. It brings this along:
 [WordPress](https://github.com/JDODER260/wordpress-scraper-check), [Laravel](https://github.com/JDODER260/laravel-scraper-check),
-[Symfony](https://github.com/JDODER260/symfony-scraper-check).
+[Symfony](https://github.com/JDODER260/symfony-scraper-check), [Drupal](https://github.com/JDODER260/drupal-scraper-check).
 
 Other languages: [Python](https://github.com/JDODER260/scraper-check-python), [JavaScript](https://github.com/JDODER260/scraper-check-js),
 [C# / .NET](https://github.com/JDODER260/scraper-check-dotnet).
