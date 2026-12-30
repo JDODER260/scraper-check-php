@@ -1,5 +1,9 @@
 # What changed
 
+## 0.1.3
+
+The page and the command line are classes of their own, so that the WordPress plugin can bring its own instead. Nothing looks or works differently.
+
 ## 0.1.2
 
 `Web::$certificates`: a file of certificates, for a server whose PHP has none set up.
