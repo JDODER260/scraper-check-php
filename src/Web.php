@@ -12,6 +12,9 @@ final class Web
     private const BIGGEST = 80 * 1024 * 1024;       // no list is near this
     private const AGENT = 'Mozilla/5.0 (compatible; address list update)';
 
+    /** A file of certificates to believe, for a server whose PHP has none set up. Empty: whatever PHP has. */
+    public static string $certificates = '';
+
     /**
      * A list, over https (or a file of the site's own), in a file that goes by itself.
      *
@@ -80,7 +83,8 @@ final class Web
 
                 return $size > self::BIGGEST ? 0 : (int) fwrite($into, $bytes);
             },
-        ] + ($post === null ? [] : [CURLOPT_POSTFIELDS => $post]));
+        ] + ($post === null ? [] : [CURLOPT_POSTFIELDS => $post])
+            + (self::$certificates === '' ? [] : [CURLOPT_CAINFO => self::$certificates]));
         if (curl_exec($curl) === false) {
             throw new \RuntimeException($size > self::BIGGEST ? 'far too big' : curl_error($curl));
         }
@@ -99,7 +103,7 @@ final class Web
         if ($post !== null) {
             $about += ['method' => 'POST', 'content' => $post, 'header' => 'Content-Type: application/x-www-form-urlencoded'];
         }
-        $from = @fopen($url, 'rb', false, stream_context_create(['http' => $about]));
+        $from = @fopen($url, 'rb', false, stream_context_create(['http' => $about, 'ssl' => self::$certificates === '' ? [] : ['cafile' => self::$certificates]]));
         if ($from === false) {
             throw new \RuntimeException('it could not be reached');
         }
